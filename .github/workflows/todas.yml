@@ -1,0 +1,17 @@
+name: Todas las fotos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  todas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "rembg[cpu]" pillow
+      - run: git config user.name "fotos-bot" && git config user.email "actions@users.noreply.github.com"
+      - run: python todas.py
