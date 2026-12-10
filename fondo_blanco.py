@@ -39,7 +39,7 @@ def main():
     elegidas = pendientes[::paso][:CUANTAS]
 
     os.makedirs("resultado", exist_ok=True)
-    sesion = new_session("birefnet-general-lite")
+    sesion = new_session("isnet-general-use")
     hoja = Image.new("RGB", (800, 400 * len(elegidas)), "white")
     for i, (pid, img) in enumerate(elegidas):
         recorte = remove(img, session=sesion).convert("RGBA")
